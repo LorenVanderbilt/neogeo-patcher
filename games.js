@@ -6,6 +6,7 @@
 //   blurb     one line for the list of games
 //   page      the game's itch.io page
 //   credit    the footer's line
+//   tag       the heading's word after the game's name (optional, default "Plus")
 (function (root) {
   var GAMES = [
     {
@@ -29,6 +30,19 @@
       page: "https://powerwindows.itch.io/the-irritating-maze-plus",
       credit: "The Irritating Maze © 1997 SNK / Saurus. The Irritating Maze Plus is an unofficial fan project by " +
               "Loren Vanderbilt III."
+    },
+    {
+      id: "ad-devmenu",
+      name: "Andro Dunos Dev Menu",
+      tag: "Dev Menu",
+      game: "Andro Dunos",
+      set: "androdun",
+      setLong: "Andro Dunos, NGM-049 ~ NGH-049",
+      blurb: "The 1992 shooter with its hidden developer menus switched on: a stage select, test modes, the " +
+             "ending, and options mid-game.",
+      page: "https://powerwindows.itch.io/ad-devmenu",
+      credit: "Andro Dunos © 1992 Visco. Andro Dunos Dev Menu is an unofficial fan project by Loren Vanderbilt " +
+              "III. The developer mode was found by Sudden Desu."
     }
   ];
   if (typeof module !== "undefined") module.exports = GAMES;

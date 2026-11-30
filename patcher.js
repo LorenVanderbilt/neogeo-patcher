@@ -146,7 +146,12 @@
   }
 
   // D.dark describes the Darksoft-style layout (release.py's DARK): prom from one MAME file (its halves swapped or
-  // not), srom, m1rom, crom0 from C ROM pairs interleaved a word at a time, vroma0 from the V ROMs at offsets.
+  // not) or from several end to end (prom.files: a 1 MB game's p1 + p2), srom, m1rom, crom0 from C ROM pairs
+  // interleaved a word at a time, vroma0 from the V ROMs at offsets.
+  function promFiles(D) {
+    return D.dark.prom.files || [D.dark.prom.file];
+  }
+
   function promOf(D, p) {
     if (!D.dark.prom.swap) return p;
     var h = p.length / 2, o = new Uint8Array(p.length);
@@ -156,7 +161,10 @@
 
   function fromDarksoft(D, dark) {
     var L = D.dark, out = {}, c = dark.crom0, v = dark.vroma0, at = 0;
-    if (dark.prom) out[L.prom.file] = promOf(D, dark.prom);     // (swapping is its own inverse)
+    if (dark.prom) {
+      var p = promOf(D, dark.prom), pat = 0;                    // (swapping is its own inverse)
+      promFiles(D).forEach(function (n) { out[n] = p.slice(pat, pat + D.source[n].size); pat += D.source[n].size; });
+    }
     if (dark.srom) out[L.srom] = dark.srom;
     if (dark.m1rom) out[L.m1rom] = dark.m1rom;
     L.crom.forEach(function (pair) {
@@ -199,7 +207,9 @@
     parts.forEach(function (p) { crom.set(p, at); at += p.length; });
     var vrom = new Uint8Array(L.vromSize);
     L.vrom.forEach(function (part) { vrom.set(f[part[0]], part[1]); });
-    return { prom: promOf(D, f[L.prom.file]), srom: f[L.srom], m1rom: f[L.m1rom], crom0: crom, vroma0: vrom,
+    var names = promFiles(D), prom = new Uint8Array(names.reduce(function (n, k) { return n + f[k].length; }, 0));
+    names.reduce(function (pat, k) { prom.set(f[k], pat); return pat + f[k].length; }, 0);
+    return { prom: promOf(D, prom), srom: f[L.srom], m1rom: f[L.m1rom], crom0: crom, vroma0: vrom,
              fpga: new TextEncoder().encode(L.fpga) };
   }
 

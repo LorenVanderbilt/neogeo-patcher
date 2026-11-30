@@ -96,7 +96,7 @@ footer { font-size: .8rem; color: var(--muted); display: grid; gap: 4px; }
 <body>
 <div class="wrap">
   <header>
-    <h1><span id="gamename">Neo Geo</span> <span class="plus">Plus</span> patcher</h1>
+    <h1><span id="gamename">Neo Geo</span> <span class="plus" id="gametag">Plus</span> patcher</h1>
     <span class="version" id="version"></span>
     <a class="newtab" id="newtab" href="#" target="_blank" rel="noopener" hidden>Open in its own tab</a>
   </header>
@@ -201,6 +201,7 @@ footer { font-size: .8rem; color: var(--muted); display: grid; gap: 4px; }
   }
   document.title = G.name + " Patcher";
   $("gamename").textContent = G.game;
+  $("gametag").textContent = G.tag || "Plus";
   document.querySelectorAll(".g-game").forEach(function (e) { e.textContent = G.game; });
   document.querySelectorAll(".g-set").forEach(function (e) { e.textContent = G.set; });
   $("credit").textContent = G.credit;
