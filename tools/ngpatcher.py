@@ -75,9 +75,10 @@ def single_file(game_id, js):
     return page
 
 
-def kit(game_id, js, version, packages, by_hand):
+def kit(game_id, js, version, packages, by_hand, about=()):
     """The download kit, {path: bytes}: the offline patcher, a README for players, and by_hand ({path: bytes or
-    str}: the game's own patches, their README and checksums) in "patch by hand/"."""
+    str}: the game's own patches, their README and checksums) in "patch by hand/". about: the game's own README
+    lines (its sections, already laid out), put after what it plays on."""
     g = game_info(game_id)
     page = "https://lorenvanderbilt.github.io/neogeo-patcher/?game=" + game_id
     html = "%s Patcher.html" % g["name"]
@@ -97,8 +98,7 @@ def kit(game_id, js, version, packages, by_hand):
         "  The MAME ROM set \"%s\" (%s)." % (g["set"], g["setLong"]),
         "  The patcher checks each file and tells you if one is missing or from a different version.", "",
         "WHAT YOU CAN PLAY IT ON", "",
-    ] + systems + [
-        "",
+    ] + systems + [""] + list(about) + [
         "PATCHING BY HAND", "",
         "  If you'd rather use your own tools, the \"patch by hand\" folder has a patch for each file, the",
         "  checksums your files should have, and how to do it for each system.", "",
