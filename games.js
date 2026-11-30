@@ -42,7 +42,8 @@
              "ending, and options mid-game.",
       page: "https://powerwindows.itch.io/ad-devmenu",
       credit: "Andro Dunos © 1992 Visco. Andro Dunos Dev Menu is an unofficial fan project by Loren Vanderbilt " +
-              "III. The developer mode was found by Sudden Desu."
+              "III. The developer mode was found by Sudden Desu (@suddendesu on x.com): this hack only makes it " +
+              "accessible to everyone."
     }
   ];
   if (typeof module !== "undefined") module.exports = GAMES;
