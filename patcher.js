@@ -85,10 +85,11 @@
       h.setUint32(14, crc, true); h.setUint32(18, body.length, true); h.setUint32(22, f.data.length, true);
       h.setUint16(26, name.length, true); head.set(name, 30);
       var dir = new Uint8Array(46 + name.length), d = new DataView(dir.buffer);
-      d.setUint32(0, 0x02014b50, true); d.setUint16(4, 20, true); d.setUint16(6, 20, true); d.setUint16(8, 0x0800, true);
+      d.setUint32(0, 0x02014b50, true); d.setUint16(4, 0x0314, true); d.setUint16(6, 20, true); d.setUint16(8, 0x0800, true);  // (made on unix: keeps permissions)
       d.setUint16(10, method, true); d.setUint16(12, time, true); d.setUint16(14, date, true);
       d.setUint32(16, crc, true); d.setUint32(20, body.length, true); d.setUint32(24, f.data.length, true);
       d.setUint16(28, name.length, true); d.setUint32(42, offset, true); dir.set(name, 46);
+      d.setUint32(38, (/\.command$/.test(f.name) ? 0o100755 : 0o100644) * 65536, true);  // a Mac launcher runs
       parts.push(head, body);
       central.push(dir);
       offset += head.length + body.length;

@@ -44,6 +44,18 @@
       credit: "Andro Dunos © 1992 Visco. Andro Dunos Dev Menu is an unofficial fan project by Loren Vanderbilt " +
               "III. The developer mode was found by Sudden Desu (@suddendesu on x.com): this hack only makes it " +
               "accessible to everyone."
+    },
+    {
+      id: "jjkplus",
+      name: "Joy Joy Kid Plus",
+      game: "Puzzled / Joy Joy Kid",
+      set: "joyjoy",
+      setLong: "Puzzled / Joy Joy Kid, NGM-021 ~ NGH-021",
+      blurb: "SNK's 1990 falling-block puzzler, updated: a new 1 Player Plus mode with modern controls on a " +
+             "bigger, redrawn screen, a title menu and a new translation.",
+      page: "https://powerwindows.itch.io/joy-joy-kid-plus",
+      credit: "Puzzled / Joy Joy Kid © 1990 SNK. Joy Joy Kid Plus is an unofficial fan project by Loren " +
+              "Vanderbilt III."
     }
   ];
   if (typeof module !== "undefined") module.exports = GAMES;
